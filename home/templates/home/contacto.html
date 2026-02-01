@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Contacto{% endblock title %}
+
+{% block content %}
+<div class="container my-5">
+  <div class="row justify-content-center">
+    <div class="col-12 col-md-10 col-lg-8">
+
+      <!-- Encabezado -->
+      <div class="text-center mb-5">
+        <h1 class="fw-bold text-primary">Contáctanos</h1>
+        <p class="text-muted">
+          Estamos aquí para ayudarte con cualquier consulta sobre nuestros videojuegos, pedidos o soporte.
+        </p>
+      </div>
+
+      <!-- Tarjetas de contacto -->
+      <div class="row g-4">
+        
+        <!-- Correo -->
+        <div class="col-md-4">
+          <div class="card h-100 shadow-sm contacto-card">
+            <div class="card-body text-center">
+              <i class="fas fa-envelope fa-2x text-primary mb-3"></i>
+              <h5 class="card-title">Correo electrónico</h5>
+              <p class="card-text">
+                <a href="mailto:contacto@tiendavideojuegos.com" class="text-decoration-none">
+                  contacto@tiendavideojuegos.com
+                </a>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- WhatsApp / Teléfonos -->
+        <div class="col-md-4">
+          <div class="card h-100 shadow-sm contacto-card">
+            <div class="card-body text-center">
+              <i class="fab fa-whatsapp fa-2x text-success mb-3"></i>
+              <h5 class="card-title">WhatsApp / Teléfono</h5>
+              <p class="card-text">
+                <a href="https://wa.me/573152002485" target="_blank" class="text-decoration-none">
+                  +57 315 200 2485
+                </a><br>
+                <a href="https://wa.me/57312447433" target="_blank" class="text-decoration-none">
+                  +57 312 447 433
+                </a>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Fanpage -->
+        <div class="col-md-4">
+          <div class="card h-100 shadow-sm contacto-card">
+            <div class="card-body text-center">
+              <i class="fab fa-facebook fa-2x text-primary mb-3"></i>
+              <h5 class="card-title">Fanpage</h5>
+              <p class="card-text">
+                <a href="https://facebook.com/tiendavideojuegos" target="_blank" class="text-decoration-none">
+                  facebook.com/tiendavideojuegos
+                </a>
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Horarios -->
+      <div class="mt-5">
+        <div class="alert alert-info text-center">
+          <strong>Horario de atención:</strong> Lunes a viernes de 9:00 am a 6:00 pm
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+{% endblock content %}
+
+
+{% comment "comentario" %}
+{% block content %}
+<div class="container my-5">
+  <div class="row justify-content-center">
+    <div class="col-12 col-md-8 col-lg-6">
+      
+      <!-- Título -->
+      <div class="text-center mb-4">
+        <h2 class="fw-bold">Contáctanos</h2>
+        <p class="text-muted small">
+          Déjanos tu mensaje y pronto nos pondremos en contacto contigo
+        </p>
+      </div>
+
+      <!-- Formulario -->
+      <form method="post">
+        {% csrf_token %}
+        
+        <div class="mb-3">
+          <label for="nombres" class="form-label">Nombres</label>
+          <input type="text" class="form-control" id="nombres" name="nombres" placeholder="Ingrese sus nombres" required>
+        </div>
+
+        <div class="mb-3">
+          <label for="correo" class="form-label">Correo electrónico</label>
+          <input type="email" class="form-control" id="correo" name="correo" placeholder="ejemplo@correo.com" required>
+        </div>
+
+        <div class="mb-3">
+          <label for="telefono" class="form-label">Teléfono</label>
+          <input type="tel" class="form-control" id="telefono" name="telefono" placeholder="Ingrese su teléfono">
+        </div>
+
+        <div class="mb-3">
+          <label for="mensaje" class="form-label">Mensaje</label>
+          <textarea class="form-control" id="mensaje" name="mensaje" rows="4" placeholder="Escriba su mensaje aquí..." required></textarea>
+        </div>
+
+        <div class="d-grid">
+          <button type="submit" class="btn btn-primary">
+            Enviar mensaje
+          </button>
+        </div>
+      </form>
+
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% endcomment %}

@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Inicio{% endblock title %}
+
+{% block content %}
+
+<!-- HERO CARRUSEL -->
+<div class="container-fluid px-0 mb-5">
+
+  <div id="heroCarousel"
+       class="carousel slide"
+       data-bs-ride="carousel"
+       data-bs-interval="3500"
+       style="height:50vh; background:#000;">
+
+    <!-- INDICADORES (barra inferior) -->
+    <div class="carousel-indicators">
+      {% for i in "0123456" %}
+      <button type="button"
+              data-bs-target="#heroCarousel"
+              data-bs-slide-to="{{ forloop.counter0 }}"
+              class="{% if forloop.first %}active{% endif %}"
+              aria-label="Slide {{ forloop.counter }}">
+      </button>
+      {% endfor %}
+    </div>
+
+    <div class="carousel-inner h-100">
+
+      {% for i in "1234567" %}
+      <div class="carousel-item {% if forloop.first %}active{% endif %} h-100 position-relative">
+
+  <!-- FONDO DIFUMINADO -->
+  <div
+    style="
+      background-image: url('{% static 'img/portada/' %}{{ i }}.webp');
+      background-size: cover;
+      background-position: center;
+      filter: blur(18px);
+      transform: scale(1.2);
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+    ">
+  </div>
+
+  <!-- IMAGEN PRINCIPAL -->
+  <img
+    src="{% static 'img/portada/' %}{{ i }}.webp"
+    alt="Novedades videojuegos {{ i }}"
+    class="d-block mx-auto position-relative"
+    style="
+      max-height:50vh;
+      max-width:90%;
+      object-fit:contain;
+      z-index: 2;
+    "
+  >
+
+</div>
+
+      {% endfor %}
+
+    </div>
+
+    <!-- CONTROLES -->
+    <button class="carousel-control-prev" type="button"
+            data-bs-target="#heroCarousel" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon"></span>
+    </button>
+
+    <button class="carousel-control-next" type="button"
+            data-bs-target="#heroCarousel" data-bs-slide="next">
+      <span class="carousel-control-next-icon"></span>
+    </button>
+
+  </div>
+
+</div>
+
+<!-- SECCIÓN DE ENTRADA -->
+<section class="container text-center mb-5">
+
+  <h2 class="fw-bold mb-3">🎮 Todo lo que un gamer necesita, en un solo lugar</h2>
+  <p class="text-muted mb-4">
+    Entérate de las últimas noticias, lanzamientos, ofertas y novedades del mundo gamer.
+  </p>
+
+  <div class="row g-4">
+
+    <div class="col-md-4">
+      <div class="card h-100 shadow-sm border-0">
+        <div class="card-body">
+          <h4>📰 Noticias Gamer</h4>
+          <p>Actualizaciones, trailers y novedades del sector.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card h-100 shadow-sm border-0">
+        <div class="card-body">
+          <h4>🔥 Juegos Destacados</h4>
+          <p>Los títulos más jugados y mejor valorados.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card h-100 shadow-sm border-0">
+        <div class="card-body">
+          <h4>💸 Ofertas</h4>
+          <p>Promociones pensadas para verdaderos gamers.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</section>
+
+{% endblock content %}

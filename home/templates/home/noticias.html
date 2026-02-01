@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Noticias Gamer{% endblock title %}
+
+{% block content %}
+
+<!-- HERO -->
+<section class="py-5 bg-dark text-white">
+  <div class="container text-center">
+    <h1 class="fw-bold mb-2">🎮 Noticias Gamer</h1>
+    <p class="text-secondary mb-0">
+      Lanzamientos, reviews, ofertas y novedades del mundo gamer
+    </p>
+  </div>
+</section>
+
+<!-- CONTENIDO -->
+<section class="py-5">
+  <div class="container">
+    <div class="row g-4">
+
+      <!-- ARTÍCULOS -->
+      <div class="col-lg-8">
+
+        <!-- ARTÍCULO -->
+        <div class="card mb-4 shadow-sm border-0">
+          <img src="{% static 'img/portada/1.webp' %}" class="card-img-top" alt="Noticia gamer" style="height: 180px; object-fit: cover;">
+
+          <div class="card-body">
+            <span class="badge bg-danger mb-2">Lanzamiento</span>
+            <h4 class="card-title fw-bold">
+              Nuevo RPG rompe récords en ventas en su primera semana
+            </h4>
+            <p class="text-muted">
+              El esperado título ha superado todas las expectativas y se posiciona
+              como uno de los mejores lanzamientos del año.
+            </p>
+            <a href="#" class="btn btn-outline-primary btn-sm">
+              Leer más →
+            </a>
+          </div>
+          <div class="card-footer bg-white text-muted small">
+            Publicado hoy · Plataforma: PS5 / PC
+          </div>
+        </div>
+
+        <!-- ARTÍCULO -->
+        <div class="card mb-4 shadow-sm border-0">
+          <img src="{% static 'img/portada/2.webp' %}" class="card-img-top" alt="Noticia gamer" style="height: 180px; object-fit: cover;">
+          <div class="card-body">
+            <span class="badge bg-success mb-2">Oferta</span>
+            <h4 class="card-title fw-bold">
+              Ofertas de hasta 70% en juegos AAA este fin de semana
+            </h4>
+            <p class="text-muted">
+              Grandes descuentos en títulos populares por tiempo limitado.
+              Ideal para ampliar tu biblioteca gamer.
+            </p>
+            <a href="#" class="btn btn-outline-primary btn-sm">
+              Ver ofertas →
+            </a>
+          </div>
+          <div class="card-footer bg-white text-muted small">
+            Promoción válida hasta el domingo
+          </div>
+        </div>
+
+        <!-- ARTÍCULO -->
+        <div class="card mb-4 shadow-sm border-0">
+          <img src="{% static 'img/portada/3.webp' %}" class="card-img-top" alt="Noticia gamer" style="height: 180px; object-fit: cover;">
+          <div class="card-body">
+            <span class="badge bg-warning text-dark mb-2">Actualización</span>
+            <h4 class="card-title fw-bold">
+              Nueva actualización mejora gráficos y rendimiento
+            </h4>
+            <p class="text-muted">
+              El parche más reciente introduce mejoras visuales, corrección de bugs
+              y optimización en consolas de nueva generación.
+            </p>
+            <a href="#" class="btn btn-outline-primary btn-sm">
+              Ver detalles →
+            </a>
+          </div>
+          <div class="card-footer bg-white text-muted small">
+            Update v1.3 disponible
+          </div>
+        </div>
+
+      </div>
+
+      <!-- SIDEBAR -->
+      <div class="col-lg-4">
+
+        <!-- TENDENCIAS -->
+        <div class="card mb-4 shadow-sm">
+          <div class="card-body">
+            <h5 class="fw-bold mb-3">🔥 Tendencias</h5>
+            <ul class="list-group list-group-flush">
+              <li class="list-group-item bg-transparent">
+                🎯 GTA VI – Nuevos rumores
+              </li>
+              <li class="list-group-item bg-transparent">
+                ⚔️ Elden Ring DLC
+              </li>
+              <li class="list-group-item bg-transparent">
+                🚀 Starfield Mods
+              </li>
+              <li class="list-group-item bg-transparent">
+                🎮 Ofertas Steam
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- CATEGORÍAS -->
+        <div class="card shadow-sm">
+          <div class="card-body">
+            <h5 class="fw-bold mb-3">🗂️ Categorías</h5>
+            <div class="d-flex flex-wrap gap-2">
+              <span class="badge bg-secondary">Lanzamientos</span>
+              <span class="badge bg-secondary">Ofertas</span>
+              <span class="badge bg-secondary">Reviews</span>
+              <span class="badge bg-secondary">Actualizaciones</span>
+              <span class="badge bg-secondary">Eventos</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</section>
+
+{% endblock content %}
